@@ -28,6 +28,7 @@ export default function ChatPage() {
   const [model, setModel] = useState("");
   const [knowledge, setKnowledge] = useState<string[]>([]);
   const [showCreds, setShowCreds] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -45,7 +46,10 @@ export default function ChatPage() {
   }, [router]);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    // "auto" (instant), not "smooth" - during streaming this effect fires on
+    // every token, and smooth-scroll animations queuing up on top of each
+    // other is what caused the visible flicker/jitter while a reply streams.
+    bottomRef.current?.scrollIntoView({ behavior: "auto", block: "end" });
   }, [messages]);
 
   function refreshKnowledge() {
@@ -98,9 +102,14 @@ export default function ChatPage() {
   async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
-    await uploadKnowledge(file);
-    refreshKnowledge();
-    if (fileInputRef.current) fileInputRef.current.value = "";
+    setUploading(true);
+    try {
+      await uploadKnowledge(file);
+      refreshKnowledge();
+    } finally {
+      setUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
   }
 
   function handleLogout() {
@@ -136,11 +145,19 @@ export default function ChatPage() {
           <span className="text-xs font-medium uppercase text-zinc-500">Knowledge</span>
           <button
             onClick={() => fileInputRef.current?.click()}
-            className="text-xs font-medium text-accent-600 hover:underline"
+            disabled={uploading}
+            className="flex items-center gap-1.5 text-xs font-medium text-accent-600 hover:underline disabled:no-underline disabled:opacity-60"
           >
-            + Upload
+            {uploading ? (
+              <>
+                <Spinner />
+                Uploading…
+              </>
+            ) : (
+              "+ Upload"
+            )}
           </button>
-          <input ref={fileInputRef} type="file" onChange={handleUpload} className="hidden" />
+          <input ref={fileInputRef} type="file" onChange={handleUpload} disabled={uploading} className="hidden" />
         </div>
         <ul className="mb-6 flex-1 space-y-1 overflow-y-auto text-sm">
           {knowledge.length === 0 && <li className="text-zinc-400">No documents yet</li>}
@@ -283,5 +300,14 @@ function CredentialsModal({ onClose }: { onClose: () => void }) {
         </div>
       </div>
     </div>
+  );
+}
+
+function Spinner() {
+  return (
+    <svg className="h-3.5 w-3.5 animate-spin text-accent-600" viewBox="0 0 24 24" fill="none">
+      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+    </svg>
   );
 }

@@ -5,13 +5,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
-from . import auth, config, ollama_client, rag
+from . import auth, config, ollama_client, rag, watcher
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     auth.ensure_admin_bootstrapped()
+    watch_task = watcher.start_background_watch()
     yield
+    watch_task.cancel()
 
 
 app = FastAPI(title="FDSGPT API", lifespan=lifespan)

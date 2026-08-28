@@ -16,6 +16,10 @@ JWT_SECRET_FILE = DATA_DIR / "jwt_secret"
 
 CORS_ORIGINS = os.environ.get("CORS_ORIGINS", "http://localhost:3000").split(",")
 
+# Same folder Open WebUI's ai-knowledge-ingest.py cron job watches, so
+# dropping a file in one place feeds both UIs' knowledge bases.
+WATCH_DIR = Path(os.environ.get("FDSGPT_WATCH_DIR", "/home/web/ai-knowledge"))
+
 RAG_TOP_K = int(os.environ.get("RAG_TOP_K", "4"))
 CHUNK_SIZE = int(os.environ.get("CHUNK_SIZE", "1000"))
 CHUNK_OVERLAP = int(os.environ.get("CHUNK_OVERLAP", "150"))
