@@ -415,6 +415,16 @@ EOF
 }
 
 # ---------------------------------------------------------------------------
+# 14. Enable linger for the target user, so their systemd --user services
+#     (e.g. the FDSGPT backend/frontend units in ~/.config/systemd/user/)
+#     start on boot and keep running without an active login session.
+# ---------------------------------------------------------------------------
+
+enable_user_linger() {
+  loginctl enable-linger "$TARGET_USER"
+}
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
@@ -438,6 +448,7 @@ run_step jupyterlab                "Install JupyterLab (browser)"        setup_j
 run_step firewall                  "Configure firewall (if active)"      configure_firewall
 run_step opencode                  "Install opencode CLI"                install_opencode
 run_step aider                     "Install Aider CLI"                   install_aider
+run_step user_linger               "Enable user linger (boot-persistent user services)" enable_user_linger
 
 # ---------------------------------------------------------------------------
 # Summary

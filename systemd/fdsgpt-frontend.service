@@ -1,0 +1,12 @@
+[Unit]
+Description=FDSGPT frontend (Next.js)
+After=network.target fdsgpt-backend.service
+
+[Service]
+WorkingDirectory=/home/web/development/fdsgpt-stack/frontend
+ExecStart=/usr/bin/npx next start --port 3001
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
