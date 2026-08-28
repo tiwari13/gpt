@@ -371,6 +371,21 @@ configure_firewall() {
 }
 
 # ---------------------------------------------------------------------------
+# 11b. Firewall - FDSGPT custom stack (added after the original firewall
+#      step above was already checkpointed done, hence the separate step)
+# ---------------------------------------------------------------------------
+
+configure_firewall_fdsgpt() {
+  if command -v ufw >/dev/null && ufw status | grep -q "Status: active"; then
+    ufw allow 3001/tcp  # FDSGPT frontend (Next.js)
+    ufw allow 8010/tcp  # FDSGPT backend (FastAPI)
+    ufw reload
+  else
+    echo "ufw not active - no firewall rules needed for LAN access."
+  fi
+}
+
+# ---------------------------------------------------------------------------
 # 12. opencode CLI - configured against local Ollama
 # ---------------------------------------------------------------------------
 
@@ -446,6 +461,7 @@ run_step pull_models               "Pull LLMs (~130GB total)"            pull_mo
 run_step open_webui                "Install Open WebUI (browser)"        install_open_webui
 run_step jupyterlab                "Install JupyterLab (browser)"        setup_jupyterlab
 run_step firewall                  "Configure firewall (if active)"      configure_firewall
+run_step firewall_fdsgpt           "Configure firewall for FDSGPT ports" configure_firewall_fdsgpt
 run_step opencode                  "Install opencode CLI"                install_opencode
 run_step aider                     "Install Aider CLI"                   install_aider
 run_step user_linger               "Enable user linger (boot-persistent user services)" enable_user_linger
