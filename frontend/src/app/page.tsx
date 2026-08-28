@@ -208,9 +208,10 @@ export default function ChatPage() {
                 </div>
                 {m.sources && m.sources.length > 0 && (
                   <div className="mt-1 flex flex-wrap gap-1">
-                    {m.sources.map((s, si) => (
-                      <span key={si} className="rounded-full bg-black/5 px-2 py-0.5 text-xs text-zinc-500 dark:bg-white/10">
-                        {s.filename}
+                    {/* RAG can retrieve several chunks from the same file - dedupe by filename for display */}
+                    {[...new Set(m.sources.map((s) => s.filename))].map((filename) => (
+                      <span key={filename} className="rounded-full bg-black/5 px-2 py-0.5 text-xs text-zinc-500 dark:bg-white/10">
+                        {filename}
                       </span>
                     ))}
                   </div>
