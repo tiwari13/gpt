@@ -5,3 +5,13 @@ ingest.log
 *.done
 __pycache__/
 *.pyc
+
+# backend
+backend/data/
+backend/.env
+backend/venv/
+
+# frontend
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
