@@ -1,0 +1,8 @@
+/* FDSGPT theme — swaps Open WebUI's default emerald accent for an ISRO-flame
+   saffron, keeping the same lightness/chroma so contrast stays accessible. */
+:root {
+  --color-emerald-400: oklch(76.5% .177 55) !important;
+  --color-emerald-500: oklch(69.6% .17 55) !important;
+  --color-emerald-600: oklch(59.6% .145 55) !important;
+  --color-emerald-700: oklch(50.8% .118 55) !important;
+}

@@ -1,0 +1,7 @@
+secrets/
+ai-knowledge/*
+!ai-knowledge/.gitkeep
+ingest.log
+*.done
+__pycache__/
+*.pyc
