@@ -29,26 +29,26 @@ app.add_middleware(
 
 
 class LoginRequest(BaseModel):
-    email: str
+    username: str
     password: str
 
 
 class CredentialsUpdateRequest(BaseModel):
-    email: str
+    username: str
     password: str
 
 
 @app.post("/api/auth/login")
 def login(body: LoginRequest):
-    if not auth.authenticate(body.email, body.password):
-        raise HTTPException(status_code=401, detail="Invalid email or password")
-    return {"token": auth.create_token(body.email)}
+    if not auth.authenticate(body.username, body.password):
+        raise HTTPException(status_code=401, detail="Invalid username or password")
+    return {"token": auth.create_token(body.username)}
 
 
 @app.post("/api/auth/credentials")
 def update_credentials(body: CredentialsUpdateRequest, current_user: str = Depends(auth.get_current_user)):
-    auth.set_credentials(body.email, body.password, previous_email=current_user)
-    return {"token": auth.create_token(body.email)}
+    auth.set_credentials(body.username, body.password, previous_username=current_user)
+    return {"token": auth.create_token(body.username)}
 
 
 # ── Models ────────────────────────────────────────────────────────────────

@@ -230,7 +230,7 @@ export default function ChatPage() {
 }
 
 function CredentialsModal({ onClose }: { onClose: () => void }) {
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -239,7 +239,7 @@ function CredentialsModal({ onClose }: { onClose: () => void }) {
     setSaving(true);
     setError("");
     try {
-      await updateCredentials(email, password);
+      await updateCredentials(username, password);
       onClose();
     } catch {
       setError("Failed to update credentials");
@@ -252,11 +252,13 @@ function CredentialsModal({ onClose }: { onClose: () => void }) {
     <div className="fixed inset-0 flex items-center justify-center bg-black/40">
       <div className="w-full max-w-sm rounded-2xl bg-white p-6 dark:bg-zinc-900">
         <h2 className="mb-4 text-lg font-semibold">Change credentials</h2>
-        <label className="mb-1 block text-sm font-medium">New email</label>
+        <label className="mb-1 block text-sm font-medium">New username</label>
         <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          type="text"
+          autoCapitalize="none"
+          autoCorrect="off"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
           className="mb-3 w-full rounded-lg border border-black/10 bg-transparent px-3 py-2 outline-none dark:border-white/10"
         />
         <label className="mb-1 block text-sm font-medium">New password</label>
@@ -273,7 +275,7 @@ function CredentialsModal({ onClose }: { onClose: () => void }) {
           </button>
           <button
             onClick={handleSave}
-            disabled={saving || !email || !password}
+            disabled={saving || !username || !password}
             className="rounded-lg bg-accent-500 px-4 py-2 text-sm font-medium text-white hover:bg-accent-600 disabled:opacity-50"
           >
             Save

@@ -19,6 +19,7 @@ def _hash_password(password: str) -> str:
 def _verify_password(password: str, hashed: str) -> bool:
     return bcrypt.checkpw(password.encode(), hashed.encode())
 
+
 ALGORITHM = "HS256"
 TOKEN_TTL = timedelta(days=30)
 
@@ -39,33 +40,32 @@ def ensure_admin_bootstrapped() -> None:
     users = _load_users()
     if users:
         return
-    email = os.environ.get("ADMIN_EMAIL")
+    username = os.environ.get("ADMIN_USERNAME")
     password = os.environ.get("ADMIN_PASSWORD")
-    if not email or not password:
+    if not username or not password:
         return
-    users[email] = {"password_hash": _hash_password(password), "name": "admin"}
+    users[username] = {"password_hash": _hash_password(password)}
     _save_users(users)
 
 
-def authenticate(email: str, password: str) -> bool:
+def authenticate(username: str, password: str) -> bool:
     users = _load_users()
-    user = users.get(email)
+    user = users.get(username)
     if not user:
         return False
     return _verify_password(password, user["password_hash"])
 
 
-def set_credentials(email: str, password: str, previous_email: str | None = None) -> None:
+def set_credentials(username: str, password: str, previous_username: str | None = None) -> None:
     users = _load_users()
-    if previous_email and previous_email in users and previous_email != email:
-        del users[previous_email]
-    name = users.get(previous_email or email, {}).get("name", "admin")
-    users[email] = {"password_hash": _hash_password(password), "name": name}
+    if previous_username and previous_username in users and previous_username != username:
+        del users[previous_username]
+    users[username] = {"password_hash": _hash_password(password)}
     _save_users(users)
 
 
-def create_token(email: str) -> str:
-    payload = {"sub": email, "exp": datetime.now(timezone.utc) + TOKEN_TTL}
+def create_token(username: str) -> str:
+    payload = {"sub": username, "exp": datetime.now(timezone.utc) + TOKEN_TTL}
     return jwt.encode(payload, config.get_jwt_secret(), algorithm=ALGORITHM)
 
 

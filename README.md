@@ -48,7 +48,7 @@ cd fdsgpt-stack
 cd backend
 python -m venv venv && source venv/bin/activate   # or use an existing conda env
 pip install -r requirements.txt
-cp .env.example .env   # edit: ADMIN_EMAIL, ADMIN_PASSWORD, DEFAULT_MODEL, etc.
+cp .env.example .env   # edit: ADMIN_USERNAME, ADMIN_PASSWORD, DEFAULT_MODEL, etc.
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8010
 
 # Frontend (separate terminal)
@@ -65,7 +65,7 @@ like `qwen2.5:1.5b`; a datacenter GPU (A100/H100 class) can run
 ### Running permanently (systemd)
 
 Copy the templates in `systemd/` into `~/.config/systemd/user/`, edit the
-`WorkingDirectory`/`ExecStart` paths and `ADMIN_EMAIL`/`ADMIN_PASSWORD` to
+`WorkingDirectory`/`ExecStart` paths and `ADMIN_USERNAME`/`ADMIN_PASSWORD` to
 match your setup, then:
 
 ```bash

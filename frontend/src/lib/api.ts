@@ -33,22 +33,22 @@ async function authedFetch(path: string, init: RequestInit = {}): Promise<Respon
   return res;
 }
 
-export async function login(email: string, password: string): Promise<void> {
+export async function login(username: string, password: string): Promise<void> {
   const res = await fetch(`${API_URL}/api/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ username, password }),
   });
-  if (!res.ok) throw new Error("Invalid email or password");
+  if (!res.ok) throw new Error("Invalid username or password");
   const data = await res.json();
   setToken(data.token);
 }
 
-export async function updateCredentials(email: string, password: string): Promise<void> {
+export async function updateCredentials(username: string, password: string): Promise<void> {
   const res = await authedFetch("/api/auth/credentials", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ username, password }),
   });
   if (!res.ok) throw new Error("Failed to update credentials");
   const data = await res.json();
