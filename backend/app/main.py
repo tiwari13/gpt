@@ -18,10 +18,13 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="FDSGPT API", lifespan=lifespan)
 
+# Auth is a Bearer token in the Authorization header, not a cookie, so there's
+# no credentialed-request/CSRF concern in opening this up - and it needs to be
+# open because the frontend can be reached at any LAN IP for this host.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=config.CORS_ORIGINS,
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )

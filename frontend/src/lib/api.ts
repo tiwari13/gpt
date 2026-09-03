@@ -1,4 +1,16 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8010";
+// The backend runs on the same host as this frontend, just on a different
+// port - so resolve it from whatever hostname the browser used to load this
+// page, instead of baking one IP in at build time (which broke as soon as
+// the server's LAN IP changed). NEXT_PUBLIC_API_URL still works as an
+// explicit override for setups where that assumption doesn't hold.
+function resolveApiUrl(): string {
+  if (process.env.NEXT_PUBLIC_API_URL) return process.env.NEXT_PUBLIC_API_URL;
+  const port = process.env.NEXT_PUBLIC_API_PORT || "8010";
+  if (typeof window !== "undefined") return `http://${window.location.hostname}:${port}`;
+  return `http://localhost:${port}`;
+}
+
+const API_URL = resolveApiUrl();
 
 export type ChatMessage = { role: "user" | "assistant" | "system"; content: string };
 export type Source = { filename: string; text: string };

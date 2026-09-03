@@ -6,7 +6,10 @@ After=network.target
 WorkingDirectory=/home/web/development/fdsgpt-stack/backend
 Environment=OLLAMA_BASE_URL=http://localhost:11434
 Environment=DEFAULT_MODEL=deepseek-r1:70b
-Environment=CORS_ORIGINS=http://localhost:3001,http://192.168.200.251:3001
+# "*" so the frontend works from any of this host's LAN IPs without editing
+# this unit every time the IP changes. Tighten to a comma-separated origin
+# list if you want to lock it down.
+Environment=CORS_ORIGINS=*
 # Only used once, to bootstrap the admin account on first startup - change
 # these before installing this unit, then change the account's real
 # credentials from the app itself (Settings -> Change credentials) so this

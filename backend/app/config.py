@@ -14,7 +14,11 @@ CHROMA_DIR = DATA_DIR / "chroma"
 USERS_FILE = DATA_DIR / "users.json"
 JWT_SECRET_FILE = DATA_DIR / "jwt_secret"
 
-CORS_ORIGINS = os.environ.get("CORS_ORIGINS", "http://localhost:3000").split(",")
+# "*" by default: the frontend can be reached at any of this host's LAN IPs,
+# and auth is a Bearer token (not a cookie), so there's nothing credentialed
+# for a fixed origin list to protect here. Set CORS_ORIGINS to a comma-separated
+# list to lock it down instead.
+CORS_ORIGINS = os.environ.get("CORS_ORIGINS", "*").split(",")
 
 # Same folder Open WebUI's ai-knowledge-ingest.py cron job watches, so
 # dropping a file in one place feeds both UIs' knowledge bases.
